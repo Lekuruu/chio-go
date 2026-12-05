@@ -44,6 +44,10 @@ func (c *Client) Clone(version int) *Client {
 	return &derived
 }
 
+func (c *Client) ReadPacket(reader io.Reader) (*BanchoPacket, error) {
+	return c.packetReader(reader)
+}
+
 func (c *Client) WriteLoginReply(w io.Writer, reply int32) error {
 	return nil // TODO
 }

@@ -26,6 +26,17 @@ func HandleConnection(stream io.ReadWriteCloser, version int, user chio.UserInfo
     if err := client.WriteUserPresence(stream, user); err != nil {
         return err
     }
-    return client.WriteUserStats(stream, user)
+    if err := client.WriteUserStats(stream, user); err != nil {
+        return err
+    }
+
+    for {
+        packet, err := client.ReadPacket(stream)
+        if err != nil {
+            return err
+        }
+
+        // do something with the packet ...
+    }
 }
 ```
