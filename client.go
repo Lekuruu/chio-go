@@ -53,6 +53,9 @@ func (c *Client) writePacket(writer io.Writer, id uint16, input any) error {
 	return encode(c, writer, input)
 }
 
+// TODO: Add documentation for each writer and what it does to a client
+//		 including references to the bancho documentation
+
 func (c *Client) ReadPacket(reader io.Reader) (*BanchoPacket, error) {
 	return c.packetReader(c, reader)
 }
