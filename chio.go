@@ -2,6 +2,8 @@
 // that aims to support as many osu! clients as possible.
 package chio
 
+import "github.com/Lekuruu/chio-go/internal"
+
 // BanchoPacket represents a single decoded packet.
 type BanchoPacket struct {
 	Id   PacketId
@@ -10,4 +12,4 @@ type BanchoPacket struct {
 
 // MaxPacketSize is the largest packet body (in bytes) that
 // ReadPacket will accept before rejecting it.
-const MaxPacketSize = 10 * 1024 * 1024
+const MaxPacketSize = internal.MaxPacketSize
