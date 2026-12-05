@@ -210,7 +210,7 @@ func b282_ReadReplayFrames(c *Client, r io.Reader) ([]ReplayFrame, uint8, error)
 
 	frames := make([]ReplayFrame, length)
 	for i := range frames {
-		if frames[i], err = b282_ReadReplayFrame(c, r); err != nil {
+		if frames[i], err = b282_ReadReplayFrame(r); err != nil {
 			return nil, 0, err
 		}
 	}
@@ -222,7 +222,7 @@ func b282_ReadReplayFrames(c *Client, r io.Reader) ([]ReplayFrame, uint8, error)
 	return frames, action, nil
 }
 
-func b282_ReadReplayFrame(_ *Client, r io.Reader) (ReplayFrame, error) {
+func b282_ReadReplayFrame(r io.Reader) (ReplayFrame, error) {
 	mouseLeft, err := internal.ReadBoolean(r)
 	if err != nil {
 		return nil, err
@@ -281,7 +281,7 @@ func b282_WriteUserStats(c *Client, w io.Writer, info UserInfo) error {
 	}
 
 	var buf bytes.Buffer
-	if err := b282_WriteStats(c, &buf, info); err != nil {
+	if err := b282_WriteStats(&buf, info); err != nil {
 		return err
 	}
 	return c.packetWriter(c, w, BanchoHandleOsuUpdate, buf.Bytes())
@@ -297,7 +297,7 @@ func b282_WriteUserQuit(c *Client, w io.Writer, quit UserQuit) error {
 	}
 
 	var buf bytes.Buffer
-	if err := b282_WriteStats(c, &buf, info); err != nil {
+	if err := b282_WriteStats(&buf, info); err != nil {
 		return err
 	}
 	return c.packetWriter(c, w, BanchoHandleOsuQuit, buf.Bytes())
@@ -317,13 +317,13 @@ func b282_WriteSpectatorCantSpectate(c *Client, w io.Writer, userId int32) error
 
 func b282_WriteSpectateFrames(c *Client, w io.Writer, bundle ReplayFrameBundle) error {
 	var buf bytes.Buffer
-	if err := b282_WriteReplayFrames(c, &buf, bundle); err != nil {
+	if err := b282_WriteReplayFrames(&buf, bundle); err != nil {
 		return err
 	}
 	return c.packetWriter(c, w, BanchoSpectateFrames, buf.Bytes())
 }
 
-func b282_WriteReplayFrame(_ *Client, w io.Writer, frame ReplayFrame) error {
+func b282_WriteReplayFrame(w io.Writer, frame ReplayFrame) error {
 	leftMouse := frame.ButtonState()&(ButtonStateLeft1|ButtonStateLeft2) != 0
 	rightMouse := frame.ButtonState()&(ButtonStateRight1|ButtonStateRight2) != 0
 
@@ -367,7 +367,7 @@ func b282_WriteUserPresenceBundle(c *Client, w io.Writer, infos UserInfoList) er
 
 /* Shared writers */
 
-func b282_WriteStatus(_ *Client, w io.Writer, status UserStatus) error {
+func b282_WriteStatus(w io.Writer, status UserStatus) error {
 	action := status.Action()
 
 	if status.UpdateStats() {
@@ -391,7 +391,7 @@ func b282_WriteStatus(_ *Client, w io.Writer, status UserStatus) error {
 	return internal.WriteUint16(w, uint16(status.Mods()))
 }
 
-func b282_WriteStats(c *Client, w io.Writer, info UserInfo) error {
+func b282_WriteStats(w io.Writer, info UserInfo) error {
 	if err := internal.WriteInt32(w, info.Id()); err != nil {
 		return err
 	}
@@ -416,7 +416,7 @@ func b282_WriteStats(c *Client, w io.Writer, info UserInfo) error {
 	if err := internal.WriteString(w, info.AvatarFilename()); err != nil {
 		return err
 	}
-	if err := b282_WriteStatus(c, w, info); err != nil {
+	if err := b282_WriteStatus(w, info); err != nil {
 		return err
 	}
 	if err := internal.WriteUint8(w, uint8(info.Timezone()+24)); err != nil {
@@ -425,7 +425,7 @@ func b282_WriteStats(c *Client, w io.Writer, info UserInfo) error {
 	return internal.WriteString(w, presenceLocation(info))
 }
 
-func b282_WriteReplayFrames(c *Client, w io.Writer, bundle ReplayFrameBundle) error {
+func b282_WriteReplayFrames(w io.Writer, bundle ReplayFrameBundle) error {
 	count := bundle.FrameCount()
 	if count < 0 || count > math.MaxUint16 {
 		return fmt.Errorf("invalid replay frame count: %d", count)
@@ -435,7 +435,7 @@ func b282_WriteReplayFrames(c *Client, w io.Writer, bundle ReplayFrameBundle) er
 		return err
 	}
 	for i := range count {
-		if err := b282_WriteReplayFrame(c, w, bundle.Frame(i)); err != nil {
+		if err := b282_WriteReplayFrame(w, bundle.Frame(i)); err != nil {
 			return err
 		}
 	}

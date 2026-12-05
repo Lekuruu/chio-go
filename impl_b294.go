@@ -113,18 +113,18 @@ func b294_WriteMessage(c *Client, w io.Writer, message Message) error {
 
 func b294_WriteSpectateFrames(c *Client, w io.Writer, bundle ReplayFrameBundle) error {
 	var buf bytes.Buffer
-	if err := b282_WriteReplayFrames(c, &buf, bundle); err != nil {
+	if err := b282_WriteReplayFrames(&buf, bundle); err != nil {
 		return err
 	}
 	if frame, present := bundle.ScoreFrame(); present {
-		if err := b294_WriteScoreFrame(c, &buf, frame); err != nil {
+		if err := b294_WriteScoreFrame(&buf, frame); err != nil {
 			return err
 		}
 	}
 	return c.packetWriter(c, w, BanchoSpectateFrames, buf.Bytes())
 }
 
-func b294_WriteScoreFrame(_ *Client, w io.Writer, frame ScoreFrame) error {
+func b294_WriteScoreFrame(w io.Writer, frame ScoreFrame) error {
 	if err := internal.WriteString(w, scoreFrameChecksum(frame)); err != nil {
 		return err
 	}
