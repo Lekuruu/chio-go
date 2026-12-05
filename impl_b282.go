@@ -21,7 +21,7 @@ func init() {
 		packetWriter:       b282_WritePacket,
 		inputIdNormalizer:  b282_ConvertInputPacketId,
 		outputIdNormalizer: b282_ConvertOutputPacketId,
-		readers: map[uint16]readerFunc{
+		readers: map[PacketId]readerFunc{
 			OsuSendUserStatus:      b282_ReadStatus,
 			OsuSendIrcMessage:      b282_ReadMessage,
 			OsuExit:                b282_ReadNothing,
@@ -33,7 +33,7 @@ func init() {
 			OsuErrorReport:         b282_ReadBanchoString,
 			OsuCantSpectate:        b282_ReadNothing,
 		},
-		writers: map[uint16]writerFunc[any]{
+		writers: map[PacketId]writerFunc[any]{
 			BanchoLoginReply:              writerFor(b282_WriteLoginReply),
 			BanchoSendMessage:             writerFor(b282_WriteMessage),
 			BanchoPing:                    b282_WritePing,
@@ -55,13 +55,13 @@ func init() {
 /* Header Reader / Writer */
 
 func b282_ReadPacket(c *Client, r io.Reader) (*BanchoPacket, error) {
-	id, err := internal.ReadUint16(r)
+	rawId, err := internal.ReadUint16(r)
 	if err != nil {
 		return nil, err
 	}
 	// the packet ID enum is not consistent across versions
 	// so we need to convert, or rather "normalize" the IDs
-	id = c.inputIdNormalizer(id)
+	id := c.inputIdNormalizer(rawId)
 
 	length, err := internal.ReadUint32(r)
 	if err != nil {
@@ -94,7 +94,7 @@ func b282_ReadPacket(c *Client, r io.Reader) (*BanchoPacket, error) {
 	return &BanchoPacket{Id: id, Data: value}, nil
 }
 
-func b282_WritePacket(c *Client, w io.Writer, packetId uint16, data []byte) error {
+func b282_WritePacket(c *Client, w io.Writer, packetId PacketId, data []byte) error {
 	if len(data) > MaxPacketSize {
 		return fmt.Errorf("packet %d body too large: %d bytes", packetId, len(data))
 	}
@@ -120,7 +120,7 @@ func b282_WritePacket(c *Client, w io.Writer, packetId uint16, data []byte) erro
 	return err
 }
 
-func b282_ConvertInputPacketId(packetId uint16) uint16 {
+func b282_ConvertInputPacketId(packetId uint16) PacketId {
 	if packetId == 11 {
 		// "IrcJoin" packet
 		return BanchoHandleIrcJoin
@@ -131,21 +131,21 @@ func b282_ConvertInputPacketId(packetId uint16) uint16 {
 	if packetId > 50 {
 		packetId--
 	}
-	return packetId
+	return PacketId(packetId)
 }
 
-func b282_ConvertOutputPacketId(packetId uint16) uint16 {
+func b282_ConvertOutputPacketId(packetId PacketId) uint16 {
 	if packetId == BanchoHandleIrcJoin {
 		// "IrcJoin" packet
 		return 11
 	}
 	if packetId >= 11 && packetId < 45 {
-		return packetId + 1
+		return uint16(packetId + 1)
 	}
 	if packetId > 50 {
-		return packetId + 1
+		return uint16(packetId + 1)
 	}
-	return packetId
+	return uint16(packetId)
 }
 
 /* Readers */

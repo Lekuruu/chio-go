@@ -4,7 +4,7 @@ package chio
 
 // BanchoPacket represents a single decoded packet.
 type BanchoPacket struct {
-	Id   uint16
+	Id   PacketId
 	Data any
 }
 

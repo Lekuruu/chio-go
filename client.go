@@ -13,13 +13,13 @@ type Client struct {
 	ProtocolVersion int
 
 	packetReader func(client *Client, r io.Reader) (*BanchoPacket, error)
-	packetWriter func(client *Client, w io.Writer, packetId uint16, data []byte) error
+	packetWriter func(client *Client, w io.Writer, packetId PacketId, data []byte) error
 
-	inputIdNormalizer  packetIdNormalizer
-	outputIdNormalizer packetIdNormalizer
+	inputIdNormalizer  func(packetId uint16) PacketId
+	outputIdNormalizer func(packetId PacketId) uint16
 
-	readers map[uint16]readerFunc
-	writers map[uint16]writerFunc[any]
+	readers map[PacketId]readerFunc
+	writers map[PacketId]writerFunc[any]
 }
 
 // readerFunc decodes a single client -> server packet body.
@@ -27,10 +27,6 @@ type readerFunc func(client *Client, reader io.Reader) (any, error)
 
 // writerFunc encodes a single server -> client packet body.
 type writerFunc[T any] func(client *Client, writer io.Writer, input T) error
-
-// packetIdNormalizer converts a given packet ID to another
-// packet ID, based on what is required for the specific client.
-type packetIdNormalizer func(packetId uint16) uint16
 
 // Clone derives a new version from an existing one.
 func (c *Client) Clone(version int) *Client {
@@ -45,7 +41,7 @@ func (c *Client) Clone(version int) *Client {
 	return &derived
 }
 
-func (c *Client) writePacket(writer io.Writer, id uint16, input any) error {
+func (c *Client) writePacket(writer io.Writer, id PacketId, input any) error {
 	encode, ok := c.writers[id]
 	if !ok {
 		return fmt.Errorf("no writer for packet %d on client version %d", id, c.Version)

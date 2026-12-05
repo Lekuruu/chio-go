@@ -31,13 +31,13 @@ func presenceLocation(presence UserPresence) string {
 
 /* Shared write helpers, reused across versions */
 
-func writeInt32Packet(c *Client, w io.Writer, packetId uint16, value int32) error {
+func writeInt32Packet(c *Client, w io.Writer, packetId PacketId, value int32) error {
 	var buf bytes.Buffer
 	internal.WriteInt32(&buf, value)
 	return c.packetWriter(c, w, packetId, buf.Bytes())
 }
 
-func writeStringPacket(c *Client, w io.Writer, packetId uint16, value string) error {
+func writeStringPacket(c *Client, w io.Writer, packetId PacketId, value string) error {
 	var buf bytes.Buffer
 	internal.WriteString(&buf, value)
 	return c.packetWriter(c, w, packetId, buf.Bytes())
