@@ -191,27 +191,35 @@ func b282_ReadMessage(_ *Client, r io.Reader) (any, error) {
 }
 
 func b282_ReadFrameBundle(c *Client, r io.Reader) (any, error) {
-	count, err := internal.ReadUint16(r)
+	frames, action, err := b282_ReadReplayFrames(c, r)
 	if err != nil {
 		return nil, err
 	}
+	return &replayFrameBundle{frames: frames, action: action}, nil
+}
+
+func b282_ReadReplayFrames(c *Client, r io.Reader) ([]ReplayFrame, uint8, error) {
+	count, err := internal.ReadUint16(r)
+	if err != nil {
+		return nil, 0, err
+	}
 	length, err := internal.ValidateReadLength(r, uint64(count), 14)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 
 	frames := make([]ReplayFrame, length)
 	for i := range frames {
 		if frames[i], err = b282_ReadReplayFrame(c, r); err != nil {
-			return nil, err
+			return nil, 0, err
 		}
 	}
 
 	action, err := internal.ReadUint8(r)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
-	return &replayFrameBundle{frames: frames, action: action}, nil
+	return frames, action, nil
 }
 
 func b282_ReadReplayFrame(_ *Client, r io.Reader) (ReplayFrame, error) {
