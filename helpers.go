@@ -2,8 +2,11 @@ package chio
 
 import (
 	"bytes"
+	"crypto/md5"
+	"encoding/hex"
 	"fmt"
 	"io"
+	"strconv"
 
 	"github.com/Lekuruu/chio-go/internal"
 )
@@ -27,6 +30,22 @@ func presenceLocation(presence UserPresence) string {
 		return country + " / " + city
 	}
 	return country
+}
+
+func scoreFrameChecksum(sf ScoreFrame) string {
+	hash := md5.Sum([]byte(
+		strconv.FormatUint(uint64(sf.Time()), 10) +
+			"false" + // "pass" ?
+			strconv.Itoa(int(sf.Total300())) +
+			strconv.Itoa(int(sf.Total50())) +
+			strconv.Itoa(int(sf.TotalGeki())) +
+			strconv.Itoa(int(sf.TotalKatu())) +
+			strconv.Itoa(int(sf.TotalMiss())) +
+			strconv.Itoa(int(sf.CurrentCombo())) +
+			strconv.Itoa(int(sf.MaxCombo())) +
+			strconv.Itoa(int(sf.Hp())),
+	))
+	return hex.EncodeToString(hash[:])
 }
 
 /* Shared write helpers, reused across versions */
