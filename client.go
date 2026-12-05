@@ -12,8 +12,8 @@ type Client struct {
 	SlotSize        int
 	ProtocolVersion int
 
-	packetReader func(r io.Reader) (*BanchoPacket, error)
-	packetWriter func(w io.Writer, packetId uint16, data []byte) error
+	packetReader func(client *Client, r io.Reader) (*BanchoPacket, error)
+	packetWriter func(client *Client, w io.Writer, packetId uint16, data []byte) error
 
 	inputIdNormalizer  packetIdNormalizer
 	outputIdNormalizer packetIdNormalizer
@@ -54,7 +54,7 @@ func (c *Client) writePacket(writer io.Writer, id uint16, input any) error {
 }
 
 func (c *Client) ReadPacket(reader io.Reader) (*BanchoPacket, error) {
-	return c.packetReader(reader)
+	return c.packetReader(c, reader)
 }
 
 func (c *Client) WriteLoginReply(w io.Writer, reply int32) error {
@@ -70,7 +70,7 @@ func (c *Client) WritePing(w io.Writer) error {
 }
 
 func (c *Client) WriteIrcChangeUsername(w io.Writer, oldName, newName string) error {
-	return c.writePacket(w, BanchoHandleIrcChangeUsername, oldName)
+	return c.writePacket(w, BanchoHandleIrcChangeUsername, ircUsernameChange{oldName: oldName, newName: newName})
 }
 
 func (c *Client) WriteUserStats(w io.Writer, info UserInfo) error {
@@ -209,8 +209,8 @@ func (c *Client) WriteProtocolNegotiation(w io.Writer, version int32) error {
 	return c.writePacket(w, BanchoProtocolNegotiation, version)
 }
 
-func (c *Client) WriteTitleUpdate(w io.Writer, update TitleUpdate) error {
-	return c.writePacket(w, BanchoTitleUpdate, update)
+func (c *Client) WriteTitleUpdate(w io.Writer, imageUrl, redirectUrl string) error {
+	return c.writePacket(w, BanchoTitleUpdate, titleUpdate{imageUrl: imageUrl, redirectUrl: redirectUrl})
 }
 
 func (c *Client) WriteMonitor(w io.Writer) error {

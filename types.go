@@ -155,8 +155,3 @@ type BeatmapInfoRequest interface {
 	IdCount() int
 	Id(index int) int32
 }
-
-type TitleUpdate interface {
-	ImageUrl() string
-	RedirectUrl() string
-}
