@@ -48,6 +48,10 @@ func scoreFrameChecksum(sf ScoreFrame) string {
 	return hex.EncodeToString(hash[:])
 }
 
+func slotHasPlayer(slot MatchSlot) bool {
+	return SlotStatusHasPlayer&slot.Status() > 0
+}
+
 /* Shared write helpers, reused across versions */
 
 func writeInt32Packet(c *Client, w io.Writer, packetId PacketId, value int32) error {
