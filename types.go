@@ -133,6 +133,11 @@ type MatchSlot interface {
 	Mods() uint32
 }
 
+type UserInfoList interface {
+	UserCount() int
+	User(index int) UserInfo
+}
+
 type MatchJoin interface {
 	MatchId() int32
 	Password() string

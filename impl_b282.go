@@ -355,9 +355,9 @@ func b282_WriteUserPresenceSingle(c *Client, w io.Writer, info UserInfo) error {
 	return c.WriteUserPresence(w, info)
 }
 
-func b282_WriteUserPresenceBundle(c *Client, w io.Writer, infos []UserInfo) error {
-	for _, user := range infos {
-		if err := c.WriteUserPresenceSingle(w, user); err != nil {
+func b282_WriteUserPresenceBundle(c *Client, w io.Writer, infos UserInfoList) error {
+	for i := range infos.UserCount() {
+		if err := c.WriteUserPresenceSingle(w, infos.User(i)); err != nil {
 			return err
 		}
 	}
