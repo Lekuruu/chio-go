@@ -52,6 +52,10 @@ func slotHasPlayer(slot MatchSlot) bool {
 	return SlotStatusHasPlayer&slot.Status() > 0
 }
 
+func formatAvatarFilename(info UserInfo) string {
+	return fmt.Sprintf("%d_000.png", info.Id())
+}
+
 /* Shared write helpers, reused across versions */
 
 func writeInt32Packet(c *Client, w io.Writer, packetId PacketId, value int32) error {

@@ -3,7 +3,6 @@ package chio
 type UserInfo interface {
 	Id() int32
 	Name() string
-	AvatarFilename() string
 	UserPresence
 	UserStatus
 	UserStats

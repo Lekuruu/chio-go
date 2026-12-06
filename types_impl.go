@@ -1,7 +1,5 @@
 package chio
 
-import "fmt"
-
 /*
 *  This contains structs to hold data sent by the
 *  client, which implement our type interfaces.
@@ -16,9 +14,8 @@ type userInfo struct {
 	userStats
 }
 
-func (s *userInfo) Id() int32              { return s.id }
-func (s *userInfo) Name() string           { return s.name }
-func (s *userInfo) AvatarFilename() string { return fmt.Sprintf("%d_000.png", s.id) }
+func (s *userInfo) Id() int32    { return s.id }
+func (s *userInfo) Name() string { return s.name }
 
 type userPresence struct {
 	isIrc        bool

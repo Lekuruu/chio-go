@@ -413,7 +413,7 @@ func b282_WriteStats(w io.Writer, info UserInfo) error {
 	if err := internal.WriteInt32(w, info.Rank()); err != nil {
 		return err
 	}
-	if err := internal.WriteString(w, info.AvatarFilename()); err != nil {
+	if err := internal.WriteString(w, formatAvatarFilename(info)); err != nil {
 		return err
 	}
 	if err := b282_WriteStatus(w, info); err != nil {
