@@ -48,7 +48,7 @@ type Channel interface {
 	Name() string
 	Topic() string
 	Owner() string
-	UserCount() int16
+	UserCount() int
 }
 
 type BeatmapInfo interface {

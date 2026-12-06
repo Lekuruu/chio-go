@@ -85,13 +85,13 @@ type channel struct {
 	name      string
 	topic     string
 	owner     string
-	userCount int16
+	userCount int
 }
 
-func (s *channel) Name() string     { return s.name }
-func (s *channel) Topic() string    { return s.topic }
-func (s *channel) Owner() string    { return s.owner }
-func (s *channel) UserCount() int16 { return s.userCount }
+func (s *channel) Name() string   { return s.name }
+func (s *channel) Topic() string  { return s.topic }
+func (s *channel) Owner() string  { return s.owner }
+func (s *channel) UserCount() int { return s.userCount }
 
 type beatmapInfo struct {
 	index        int16
