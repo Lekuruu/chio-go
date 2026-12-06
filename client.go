@@ -252,7 +252,7 @@ func (c *Client) WriteUserPresenceSingle(w io.Writer, info UserInfo) error {
 	return c.writePacket(w, BanchoUserPresenceSingle, info)
 }
 
-func (c *Client) WriteUserPresenceBundle(w io.Writer, infos UserInfoList) error {
+func (c *Client) WriteUserPresenceBundle(w io.Writer, infos []UserInfo) error {
 	return c.writePacket(w, BanchoUserPresenceBundle, infos)
 }
 
