@@ -76,8 +76,8 @@ func (c *Client) WriteUserStats(w io.Writer, info UserInfo) error {
 	return c.writePacket(w, BanchoHandleOsuUpdate, info)
 }
 
-func (c *Client) WriteUserQuit(w io.Writer, quit UserQuit) error {
-	return c.writePacket(w, BanchoHandleOsuQuit, quit)
+func (c *Client) WriteUserQuit(w io.Writer, info UserInfo, state uint8) error {
+	return c.writePacket(w, BanchoHandleOsuQuit, userQuit{info: info, state: state})
 }
 
 func (c *Client) WriteSpectatorJoined(w io.Writer, userId int32) error {

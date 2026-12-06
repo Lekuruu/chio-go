@@ -69,14 +69,6 @@ func (s *userStatus) BeatmapChecksum() string { return s.beatmapChecksum }
 func (s *userStatus) BeatmapId() int32        { return s.beatmapId }
 func (s *userStatus) UpdateStats() bool       { return s.updateStats }
 
-type userQuit struct {
-	info      *userInfo
-	quitState uint8
-}
-
-func (s *userQuit) Info() UserInfo   { return s.info }
-func (s *userQuit) QuitState() uint8 { return s.quitState }
-
 type message struct {
 	sender   string
 	content  string
@@ -277,4 +269,9 @@ type ircUsernameChange struct {
 type titleUpdate struct {
 	imageUrl    string
 	redirectUrl string
+}
+
+type userQuit struct {
+	info  UserInfo
+	state uint8
 }

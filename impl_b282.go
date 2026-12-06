@@ -287,17 +287,16 @@ func b282_WriteUserStats(c *Client, w io.Writer, info UserInfo) error {
 	return c.packetWriter(c, w, BanchoHandleOsuUpdate, buf.Bytes())
 }
 
-func b282_WriteUserQuit(c *Client, w io.Writer, quit UserQuit) error {
-	info := quit.Info()
-	if info.IsIrc() && quit.QuitState() != QuitStateIrcRemaining {
-		return writeStringPacket(c, w, BanchoHandleIrcQuit, info.Name())
+func b282_WriteUserQuit(c *Client, w io.Writer, quit userQuit) error {
+	if quit.info.IsIrc() && quit.state != QuitStateIrcRemaining {
+		return writeStringPacket(c, w, BanchoHandleIrcQuit, quit.info.Name())
 	}
-	if quit.QuitState() == QuitStateOsuRemaining {
+	if quit.state == QuitStateOsuRemaining {
 		return nil
 	}
 
 	var buf bytes.Buffer
-	if err := b282_WriteStats(&buf, info); err != nil {
+	if err := b282_WriteStats(&buf, quit.info); err != nil {
 		return err
 	}
 	return c.packetWriter(c, w, BanchoHandleOsuQuit, buf.Bytes())

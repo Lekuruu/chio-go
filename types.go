@@ -37,11 +37,6 @@ type UserStatus interface {
 	UpdateStats() bool
 }
 
-type UserQuit interface {
-	Info() UserInfo
-	QuitState() uint8
-}
-
 type Message interface {
 	Sender() string
 	Content() string
