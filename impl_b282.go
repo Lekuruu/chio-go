@@ -150,11 +150,17 @@ func b282_ConvertOutputPacketId(packetId PacketId) uint16 {
 
 /* Readers */
 
-func b282_ReadNothing(_ *Client, _ io.Reader) (any, error) { return nil, nil }
+func b282_ReadNothing(_ *Client, _ io.Reader) (any, error) {
+	return nil, nil
+}
 
-func b282_ReadBanchoInt(_ *Client, r io.Reader) (any, error) { return internal.ReadInt32(r) }
+func b282_ReadBanchoInt(_ *Client, r io.Reader) (any, error) {
+	return internal.ReadInt32(r)
+}
 
-func b282_ReadBanchoString(_ *Client, r io.Reader) (any, error) { return internal.ReadString(r) }
+func b282_ReadBanchoString(_ *Client, r io.Reader) (any, error) {
+	return internal.ReadString(r)
+}
 
 func b282_ReadStatus(_ *Client, r io.Reader) (any, error) {
 	action, err := internal.ReadUint8(r)
@@ -198,7 +204,7 @@ func b282_ReadFrameBundle(c *Client, r io.Reader) (any, error) {
 	return &replayFrameBundle{frames: frames, action: action}, nil
 }
 
-func b282_ReadReplayFrames(c *Client, r io.Reader) ([]ReplayFrame, uint8, error) {
+func b282_ReadReplayFrames(_ *Client, r io.Reader) ([]ReplayFrame, uint8, error) {
 	count, err := internal.ReadUint16(r)
 	if err != nil {
 		return nil, 0, err
