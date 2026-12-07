@@ -7,6 +7,8 @@ import (
 	"io"
 )
 
+// TODO: Reuse gzip readers & writers
+
 func CompressData(data []byte) ([]byte, error) {
 	if len(data) == 0 {
 		return []byte{}, nil

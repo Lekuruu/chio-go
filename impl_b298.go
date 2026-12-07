@@ -175,6 +175,7 @@ func b298_WriteMatchPacket(c *Client, w io.Writer, packetId PacketId, match Matc
 }
 
 func b298_MatchSlotBits(c *Client, match Match) (open, used, ready []bool) {
+	// TODO: Store the 3 slot masks directly as bytes instead of allocating 3 bool slices
 	open = make([]bool, c.SlotSize)
 	used = make([]bool, c.SlotSize)
 	ready = make([]bool, c.SlotSize)

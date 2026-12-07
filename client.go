@@ -42,6 +42,7 @@ func (c *Client) Clone(version int) *Client {
 }
 
 func (c *Client) writePacket(writer io.Writer, id PacketId, input any) error {
+	// TODO: Re-use bytes from writes across client versions for performance
 	encode, ok := c.writers[id]
 	if !ok {
 		return fmt.Errorf("no writer for packet %d on client version %d", id, c.Version)
