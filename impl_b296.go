@@ -10,7 +10,7 @@ import (
 // b296 adds the "Time" value to score frames.
 
 func init() {
-	c := GetClient(294).Clone(296)
+	c := GetClient(294).clone(296)
 	c.readers[OsuSpectateFrames] = b296_ReadFrameBundle
 	c.writers[BanchoSpectateFrames] = writerFor(b296_WriteSpectateFrames)
 	RegisterClient(296, c)

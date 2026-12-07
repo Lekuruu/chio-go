@@ -28,8 +28,7 @@ type readerFunc func(client *Client, reader io.Reader) (any, error)
 // writerFunc encodes a single server -> client packet body.
 type writerFunc[T any] func(client *Client, writer io.Writer, input T) error
 
-// Clone derives a new version from an existing one.
-func (c *Client) Clone(version int) *Client {
+func (c *Client) clone(version int) *Client {
 	derived := *c
 	derived.Version = version
 	derived.packetReader = c.packetReader

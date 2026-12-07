@@ -10,7 +10,7 @@ import (
 // b298 adds a (partial) implementation of multiplayer, as well as fellow spectators.
 
 func init() {
-	c := GetClient(296).Clone(298)
+	c := GetClient(296).clone(298)
 	c.readers[OsuLobbyJoin] = b282_ReadNothing
 	c.readers[OsuLobbyPart] = b282_ReadNothing
 	c.readers[OsuMatchCreate] = b298_ReadMatch

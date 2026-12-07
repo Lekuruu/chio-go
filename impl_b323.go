@@ -10,7 +10,7 @@ import (
 // b323 changes the structure of user stats and adds the "MatchChangeBeatmap" packet.
 
 func init() {
-	c := GetClient(320).Clone(323)
+	c := GetClient(320).clone(323)
 	c.inputIdNormalizer = b323_ConvertInputPacketId
 	c.outputIdNormalizer = b323_ConvertOutputPacketId
 	c.readers[OsuMatchChangeBeatmap] = b312_ReadMatch

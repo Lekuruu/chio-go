@@ -16,7 +16,7 @@ import (
 //   - Packet IDs 50-58
 
 func init() {
-	c := GetClient(323).Clone(334)
+	c := GetClient(323).clone(334)
 	c.packetReader = b334_ReadPacket
 	c.packetWriter = b334_WritePacket
 	c.inputIdNormalizer = b334_ConvertInputPacketId

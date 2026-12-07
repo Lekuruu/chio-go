@@ -11,7 +11,7 @@ import (
 // boolean inside the match struct.
 
 func init() {
-	c := GetClient(298).Clone(312)
+	c := GetClient(298).clone(312)
 	c.readers[OsuMatchCreate] = b312_ReadMatch
 	c.readers[OsuMatchChangeSettings] = b312_ReadMatch
 	c.readers[OsuMatchStart] = b282_ReadNothing

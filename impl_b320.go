@@ -10,7 +10,7 @@ import (
 // b320 adds partial support for multiple channels.
 
 func init() {
-	c := GetClient(312).Clone(320)
+	c := GetClient(312).clone(320)
 	c.readers[OsuSendIrcMessage] = b320_ReadMessage
 	c.readers[OsuSendIrcMessagePrivate] = b320_ReadMessage
 	c.writers[BanchoSendMessage] = writerFor(b320_WriteMessage)
