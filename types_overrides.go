@@ -25,3 +25,15 @@ func (v adjustedMatchView) Slot(index int) MatchSlot {
 }
 
 var lockedSlot = &matchSlot{userId: -1, status: SlotStatusLocked}
+
+type statusUpdateOverride struct {
+	UserInfo
+
+	// sometimes we need to set the "updateStats" flag ourselves
+	// see b323 as an example
+	updateStats bool
+}
+
+func (v statusUpdateOverride) UpdateStats() bool {
+	return v.updateStats
+}
