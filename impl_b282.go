@@ -294,7 +294,10 @@ func b282_WriteUserStats(c *Client, w io.Writer, info UserInfo) error {
 }
 
 func b282_WriteUserQuit(c *Client, w io.Writer, quit userQuit) error {
-	if quit.info.IsIrc() && quit.state != QuitStateIrcRemaining {
+	if quit.info.IsIrc() {
+		if quit.state == QuitStateIrcRemaining {
+			return nil
+		}
 		return writeStringPacket(c, w, BanchoHandleIrcQuit, quit.info.Name())
 	}
 	if quit.state == QuitStateOsuRemaining {
