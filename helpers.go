@@ -56,6 +56,15 @@ func formatAvatarFilename(info UserInfo) string {
 	return fmt.Sprintf("%d_000.png", info.Id())
 }
 
+func isBeatmapRanked(info BeatmapInfo) bool {
+	switch info.RankedStatus() {
+	case RankedStatusRanked, RankedStatusApproved, RankedStatusQualified, RankedStatusLoved:
+		return true
+	default:
+		return false
+	}
+}
+
 /* Shared write helpers, reused across versions */
 
 func writeInt32Packet(c *Client, w io.Writer, packetId PacketId, value int32) error {
