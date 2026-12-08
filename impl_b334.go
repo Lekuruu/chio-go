@@ -375,6 +375,11 @@ func b334_WriteMatchAllPlayersLoaded(c *Client, w io.Writer, _ any) error {
 }
 
 func b334_WriteMatchPlayerFailed(c *Client, w io.Writer, slotId uint32) error {
+	if slotId >= uint32(c.SlotSize) {
+		// client would not be able to read this packet
+		// it doesn't support that many slots
+		return nil
+	}
 	return writeInt32Packet(c, w, BanchoMatchPlayerFailed, int32(slotId))
 }
 
@@ -436,6 +441,10 @@ func b334_WriteMatchJoinSuccess(c *Client, w io.Writer, match Match) error {
 }
 
 func b334_WriteMatchScoreUpdate(c *Client, w io.Writer, frame ScoreFrame) error {
+	if int(frame.Id()) >= c.SlotSize {
+		return nil
+	}
+
 	var buf bytes.Buffer
 	if err := b334_WriteScoreFrame(&buf, frame); err != nil {
 		return err

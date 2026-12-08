@@ -142,6 +142,12 @@ func b312_WriteMatchStart(c *Client, w io.Writer, _ any) error {
 }
 
 func b312_WriteMatchScoreUpdate(c *Client, w io.Writer, frame ScoreFrame) error {
+	if int(frame.Id()) >= c.SlotSize {
+		// client can't read this score update
+		// it doesn't support that many slots
+		return nil
+	}
+
 	var buf bytes.Buffer
 	if err := b296_WriteScoreFrame(&buf, frame); err != nil {
 		return err
