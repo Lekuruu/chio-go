@@ -9,6 +9,8 @@ import (
 
 // b338 changes the structure of statuses & stats.
 
+// TODO: Clamp numeric fields as chio.py does
+
 func init() {
 	c := GetClient(334).clone(338)
 	c.readers[OsuSendUserStatus] = b338_ReadStatus
