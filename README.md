@@ -15,7 +15,10 @@ import (
     "github.com/Lekuruu/chio-go"
 )
 
-// Assuming you have some kind of tcp server
+// Assuming you have any kind of server handling osu! client connections
+// Proceed to parse the client version number on login, and proceed to use
+// the chio library by passing in the appropriate io.Reader / io.Writer
+
 func HandleConnection(stream io.ReadWriteCloser, version int, user chio.UserInfo) error {
     defer stream.Close()
 
