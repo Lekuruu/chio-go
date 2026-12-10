@@ -37,3 +37,15 @@ type statusUpdateOverride struct {
 func (v statusUpdateOverride) UpdateStats() bool {
 	return v.updateStats
 }
+
+type totalScoreOverride struct {
+	UserInfo
+
+	// we need to cap the total score on some
+	// older versions in order to avoid crashes
+	totalScore uint64
+}
+
+func (v totalScoreOverride) TotalScore() uint64 {
+	return v.totalScore
+}

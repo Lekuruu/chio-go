@@ -65,6 +65,16 @@ func isBeatmapRanked(info BeatmapInfo) bool {
 	}
 }
 
+func capTotalScore(info UserInfo, maxScore uint64) UserInfo {
+	if info == nil {
+		return nil
+	}
+	return totalScoreOverride{
+		UserInfo:   info,
+		totalScore: min(info.TotalScore(), maxScore),
+	}
+}
+
 /* Shared write helpers, reused across versions */
 
 func writeInt32Packet(c *Client, w io.Writer, packetId PacketId, value int32) error {
