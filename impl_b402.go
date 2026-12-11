@@ -8,6 +8,11 @@ import (
 )
 
 // b402 adds support for changing host player slots inside multiplayer matches.
+// Before, it would set the host to the topmost player slot.
+
+// TODO: chio does not account for this currently.
+// 		 We'd have to swap player slots dyncamically to make the host stuff accurate.
+// 		 What a headache...
 
 func init() {
 	c := GetClient(388).clone(402)
