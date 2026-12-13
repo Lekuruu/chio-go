@@ -64,4 +64,5 @@ func init() {
 	b634_Init()
 	b659_Init()
 	b695_Init()
+	b1183_Init()
 }
