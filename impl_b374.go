@@ -12,7 +12,7 @@ import (
 // b374 adds the ButtonState constant, which deprecates
 // the old button left / right booleans.
 
-func init() {
+func b374_Init() {
 	c := GetClient(365).clone(374)
 	c.readers[OsuSpectateFrames] = b374_ReadFrameBundle
 	c.writers[BanchoSpectateFrames] = writerFor(b374_WriteSpectateFrames)

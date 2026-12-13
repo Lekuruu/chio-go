@@ -7,7 +7,7 @@ import (
 
 // b487 adds support for bancho protocol negotiations.
 
-func init() {
+func b487_Init() {
 	c := GetClient(470).clone(487)
 	c.writers[BanchoProtocolNegotiation] = writerFor(b487_WriteProtocolNegotiation)
 	RegisterClient(487, c)

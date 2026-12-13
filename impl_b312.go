@@ -10,7 +10,7 @@ import (
 // b312 adds the match start & score-update packets, as well as the "InProgress"
 // boolean inside the match struct.
 
-func init() {
+func b312_Init() {
 	c := GetClient(298).clone(312)
 	c.readers[OsuMatchCreate] = b312_ReadMatch
 	c.readers[OsuMatchChangeSettings] = b312_ReadMatch

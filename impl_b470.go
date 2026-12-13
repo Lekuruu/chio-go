@@ -9,7 +9,7 @@ import (
 
 // b470 adds support for multiple game modes in multiplayer matches.
 
-func init() {
+func b470_Init() {
 	c := GetClient(452).clone(470)
 	c.readers[OsuMatchCreate] = b470_ReadMatch
 	c.readers[OsuMatchChangeSettings] = b470_ReadMatch

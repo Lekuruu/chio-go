@@ -9,7 +9,7 @@ import (
 
 // b388 moves from the "ranked" boolean -> status enum in beatmap info packets.
 
-func init() {
+func b388_Init() {
 	c := GetClient(374).clone(388)
 	c.writers[BanchoBeatmapInfoReply] = writerFor(b388_WriteBeatmapInfoReply)
 	RegisterClient(388, c)

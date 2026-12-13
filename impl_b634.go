@@ -4,7 +4,7 @@ import "io"
 
 // b634 adds the monitor & player update request packets.
 
-func init() {
+func b634_Init() {
 	c := GetClient(613).clone(634)
 	c.readers[OsuReceiveUpdates] = readBanchoInt
 	c.writers[BanchoMonitor] = b634_WriteMonitor

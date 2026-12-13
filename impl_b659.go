@@ -9,7 +9,7 @@ import (
 
 // b659 fixes the level overflow bug from b365.
 
-func init() {
+func b659_Init() {
 	c := GetClient(634).clone(659)
 	c.writers[BanchoHandleOsuUpdate] = writerFor(b659_WriteUserStats)
 	c.writers[BanchoUserPresence] = writerFor(b659_WriteUserPresence)

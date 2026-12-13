@@ -12,7 +12,7 @@ import (
 // total score cap also updated
 const b504_MaxTotalScore uint64 = 26931190827
 
-func init() {
+func b504_Init() {
 	c := GetClient(490).clone(504)
 	c.ProtocolVersion = 2
 	c.writers[BanchoBeatmapInfoReply] = writerFor(b504_WriteBeatmapInfoReply)

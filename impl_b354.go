@@ -9,7 +9,7 @@ import (
 
 // b354 adds the beatmap info packets.
 
-func init() {
+func b354_Init() {
 	c := GetClient(349).clone(354)
 	c.readers[OsuBeatmapInfoRequest] = b354_ReadBeatmapInfoRequest
 	c.writers[BanchoBeatmapInfoReply] = writerFor(b354_WriteBeatmapInfoReply)

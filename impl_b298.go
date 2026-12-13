@@ -9,7 +9,7 @@ import (
 
 // b298 adds a (partial) implementation of multiplayer, as well as fellow spectators.
 
-func init() {
+func b298_Init() {
 	c := GetClient(296).clone(298)
 	c.readers[OsuLobbyJoin] = readNothing
 	c.readers[OsuLobbyPart] = readNothing

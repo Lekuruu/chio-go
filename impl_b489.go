@@ -9,7 +9,7 @@ import (
 
 // b489 adds support for game modes inside user status updates.
 
-func init() {
+func b489_Init() {
 	c := GetClient(487).clone(489)
 	c.ProtocolVersion = 1
 	c.readers[OsuSendUserStatus] = b489_ReadStatus

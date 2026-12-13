@@ -14,7 +14,7 @@ import (
 // 		 We'd have to swap player slots dyncamically to make the host stuff accurate.
 // 		 What a headache...
 
-func init() {
+func b402_Init() {
 	c := GetClient(388).clone(402)
 	c.readers[OsuMatchCreate] = b402_ReadMatch
 	c.readers[OsuMatchChangeSettings] = b402_ReadMatch

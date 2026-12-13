@@ -10,7 +10,7 @@ import (
 
 // b294 implements private messages, as well as score frames in spectating.
 
-func init() {
+func b294_Init() {
 	c := GetClient(291).clone(294)
 	c.readers[OsuSendIrcMessagePrivate] = b294_ReadPrivateMessage
 	c.readers[OsuSpectateFrames] = b294_ReadFrameBundle

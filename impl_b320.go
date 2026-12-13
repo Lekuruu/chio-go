@@ -9,7 +9,7 @@ import (
 
 // b320 adds partial support for multiple channels.
 
-func init() {
+func b320_Init() {
 	c := GetClient(312).clone(320)
 	c.readers[OsuSendIrcMessage] = b320_ReadMessage
 	c.readers[OsuSendIrcMessagePrivate] = b320_ReadMessage

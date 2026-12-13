@@ -4,7 +4,7 @@ import "io"
 
 // b342 adds the multiplayer skip packets.
 
-func init() {
+func b342_Init() {
 	c := GetClient(340).clone(342)
 	c.readers[OsuMatchSkipRequest] = readNothing
 	c.writers[BanchoMatchSkip] = b342_WriteMatchSkip

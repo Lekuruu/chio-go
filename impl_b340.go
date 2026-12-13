@@ -3,7 +3,7 @@ package chio
 // b340 removes the "MatchChangeBeatmap" packet, and
 // introduces the "MatchHasBeatmap" packet.
 
-func init() {
+func b340_Init() {
 	c := GetClient(338).clone(340)
 	c.inputIdNormalizer = b340_ConvertInputPacketId
 	c.outputIdNormalizer = b340_ConvertOutputPacketId

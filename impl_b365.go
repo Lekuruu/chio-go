@@ -7,7 +7,7 @@ import "io"
 
 const b365_MaxTotalScore uint64 = 17705429348
 
-func init() {
+func b365_Init() {
 	c := GetClient(354).clone(365)
 	c.writers[BanchoHandleOsuUpdate] = writerFor(b365_WriteUserStats)
 	c.writers[BanchoUserPresence] = writerFor(b365_WriteUserPresence)

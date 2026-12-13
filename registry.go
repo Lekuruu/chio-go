@@ -30,3 +30,38 @@ func GetClient(version int) *Client {
 	}
 	return clients[sortedVersions[index-1]]
 }
+
+func init() {
+	b282_Init()
+	b291_Init()
+	b294_Init()
+	b296_Init()
+	b298_Init()
+	b312_Init()
+	b320_Init()
+	b323_Init()
+	b334_Init()
+	b338_Init()
+	b340_Init()
+	b342_Init()
+	b349_Init()
+	b354_Init()
+	b365_Init()
+	b374_Init()
+	b388_Init()
+	b402_Init()
+	b425_Init()
+	b452_Init()
+	b470_Init()
+	b487_Init()
+	b489_Init()
+	b490_Init()
+	b504_Init()
+	b535_Init()
+	b558_Init()
+	b591_Init()
+	b613_Init()
+	b634_Init()
+	b659_Init()
+	b695_Init()
+}

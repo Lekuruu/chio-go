@@ -15,7 +15,7 @@ import (
 //   - Mods inside the match struct
 //   - Packet IDs 50-58
 
-func init() {
+func b334_Init() {
 	c := GetClient(323).clone(334)
 	c.packetReader = b334_ReadPacket
 	c.packetWriter = b334_WritePacket

@@ -9,7 +9,7 @@ import (
 
 // b695 changes the rank datatype from u16 to s32.
 
-func init() {
+func b695_Init() {
 	c := GetClient(659).clone(695)
 	c.writers[BanchoHandleOsuUpdate] = writerFor(b695_WriteUserStats)
 	c.writers[BanchoUserPresence] = writerFor(b695_WriteUserPresence)

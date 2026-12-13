@@ -9,7 +9,7 @@ import (
 
 // b558 adds team information for each slot in a multiplayer match.
 
-func init() {
+func b558_Init() {
 	c := GetClient(535).clone(558)
 	c.ProtocolVersion = 4
 	c.readers[OsuMatchCreate] = b558_ReadMatch

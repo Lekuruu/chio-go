@@ -11,7 +11,7 @@ import (
 // b535 adds the scoring & team types for multiplayer matches,
 // as well as the tag multiplayer game mode.
 
-func init() {
+func b535_Init() {
 	c := GetClient(504).clone(535)
 	c.ProtocolVersion = 3
 	c.readers[OsuMatchCreate] = b535_ReadMatch

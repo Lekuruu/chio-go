@@ -13,7 +13,7 @@ import (
 // b282 is the initial implementation of the bancho protocol.
 // Every following version will be based on it.
 
-func init() {
+func b282_Init() {
 	RegisterClient(282, &Client{
 		Version:            282,
 		SlotSize:           8,

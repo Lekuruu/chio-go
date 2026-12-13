@@ -4,7 +4,7 @@ import "io"
 
 // b425 adds support for user permissions.
 
-func init() {
+func b425_Init() {
 	c := GetClient(402).clone(425)
 	c.writers[BanchoLoginPermissions] = writerFor(b425_WriteLoginPermissions)
 	RegisterClient(425, c)

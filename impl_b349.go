@@ -4,7 +4,7 @@ import "io"
 
 // b349 adds the channel datatype and packets.
 
-func init() {
+func b349_Init() {
 	c := GetClient(342).clone(349)
 	c.readers[OsuChannelJoin] = readBanchoString
 	c.writers[BanchoChannelJoinSuccess] = writerFor(b349_WriteChannelJoinSuccess)

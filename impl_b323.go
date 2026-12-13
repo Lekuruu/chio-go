@@ -9,7 +9,7 @@ import (
 
 // b323 changes the structure of user stats and adds the "MatchChangeBeatmap" packet.
 
-func init() {
+func b323_Init() {
 	c := GetClient(320).clone(323)
 	c.inputIdNormalizer = b323_ConvertInputPacketId
 	c.outputIdNormalizer = b323_ConvertOutputPacketId

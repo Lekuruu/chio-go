@@ -4,7 +4,7 @@ import "io"
 
 // b291 implements the GetAttention & Announce packets.
 
-func init() {
+func b291_Init() {
 	c := GetClient(282).clone(291)
 	c.writers[BanchoGetAttention] = b291_WriteGetAttention
 	c.writers[BanchoAnnounce] = writerFor(b291_WriteAnnouncement)

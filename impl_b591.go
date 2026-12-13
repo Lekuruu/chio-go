@@ -9,7 +9,7 @@ import (
 
 // b591 implements password protected multiplayer matches.
 
-func init() {
+func b591_Init() {
 	c := GetClient(558).clone(591)
 	c.readers[OsuMatchCreate] = b591_ReadMatch
 	c.readers[OsuMatchChangeSettings] = b591_ReadMatch

@@ -9,7 +9,7 @@ import (
 
 // b452 adds friend management & user permissions to the user's stats.
 
-func init() {
+func b452_Init() {
 	c := GetClient(425).clone(452)
 	c.readers[OsuFriendsAdd] = readBanchoInt
 	c.readers[OsuFriendsRemove] = readBanchoInt

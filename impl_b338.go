@@ -11,7 +11,7 @@ import (
 
 // TODO: Clamp numeric fields as chio.py does
 
-func init() {
+func b338_Init() {
 	c := GetClient(334).clone(338)
 	c.readers[OsuSendUserStatus] = b338_ReadStatus
 	c.writers[BanchoHandleOsuUpdate] = writerFor(b338_WriteUserStats)

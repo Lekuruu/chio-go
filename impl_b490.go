@@ -10,7 +10,7 @@ import (
 // b490 now sends the beatmap ID in user status updates and can
 // request a list of set IDs inside the beatmap info request.
 
-func init() {
+func b490_Init() {
 	c := GetClient(489).clone(490)
 	c.readers[OsuSendUserStatus] = b490_ReadStatus
 	c.readers[OsuBeatmapInfoRequest] = b490_ReadBeatmapInfoRequest
