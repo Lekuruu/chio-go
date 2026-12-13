@@ -106,6 +106,7 @@ func b298_WriteMatch(c *Client, w io.Writer, match Match) error {
 	if err := internal.WriteString(w, match.BeatmapChecksum()); err != nil {
 		return err
 	}
+
 	if err := internal.WriteBoolList(w, slotsOpen, c.SlotSize); err != nil {
 		return err
 	}
@@ -115,7 +116,14 @@ func b298_WriteMatch(c *Client, w io.Writer, match Match) error {
 	if err := internal.WriteBoolList(w, slotsReady, c.SlotSize); err != nil {
 		return err
 	}
-	return b298_WriteMatchSlotUsers(c, w, match)
+	for i := range c.SlotSize {
+		if slot := match.Slot(i); slotHasPlayer(slot) {
+			if err := internal.WriteInt32(w, slot.UserId()); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 func b298_WriteMatchUpdate(c *Client, w io.Writer, match Match) error {
@@ -187,17 +195,6 @@ func b298_MatchSlotBits(c *Client, match Match) (open, used, ready []bool) {
 	}
 
 	return open, used, ready
-}
-
-func b298_WriteMatchSlotUsers(c *Client, w io.Writer, match Match) error {
-	for i := range c.SlotSize {
-		if slot := match.Slot(i); slotHasPlayer(slot) {
-			if err := internal.WriteInt32(w, slot.UserId()); err != nil {
-				return err
-			}
-		}
-	}
-	return nil
 }
 
 func b298_ReadMatchSlots(c *Client, r io.Reader) ([]*matchSlot, error) {

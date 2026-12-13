@@ -280,12 +280,20 @@ func b334_WriteMatch(c *Client, w io.Writer, match Match) error {
 	if err := internal.WriteString(w, match.BeatmapChecksum()); err != nil {
 		return err
 	}
+
 	for i := range c.SlotSize {
 		if err := internal.WriteUint8(w, match.Slot(i).Status()); err != nil {
 			return err
 		}
 	}
-	return b298_WriteMatchSlotUsers(c, w, match)
+	for i := range c.SlotSize {
+		if slot := match.Slot(i); slotHasPlayer(slot) {
+			if err := internal.WriteInt32(w, slot.UserId()); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 func b334_ReadMatch(c *Client, r io.Reader) (any, error) {

@@ -143,6 +143,7 @@ func b558_WriteMatch(c *Client, w io.Writer, match Match) error {
 	if err := internal.WriteString(w, match.BeatmapChecksum()); err != nil {
 		return err
 	}
+
 	for i := range c.SlotSize {
 		if err := internal.WriteUint8(w, match.Slot(i).Status()); err != nil {
 			return err
@@ -155,9 +156,14 @@ func b558_WriteMatch(c *Client, w io.Writer, match Match) error {
 			}
 		}
 	}
-	if err := b298_WriteMatchSlotUsers(c, w, match); err != nil {
-		return err
+	for i := range c.SlotSize {
+		if slot := match.Slot(i); slotHasPlayer(slot) {
+			if err := internal.WriteInt32(w, slot.UserId()); err != nil {
+				return err
+			}
+		}
 	}
+
 	if err := internal.WriteInt32(w, match.HostId()); err != nil {
 		return err
 	}
