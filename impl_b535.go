@@ -135,7 +135,7 @@ func b535_ReadFrameBundle(_ *Client, r io.Reader) (any, error) {
 func b535_WriteTitleUpdate(c *Client, w io.Writer, _ titleUpdate) error {
 	// This is currently only used to refresh the title image, without sending the link
 	// over the packet, i.e. it's still using `/web/osu-title-image.php` under the hood.
-	return c.packetWriter(c, w, BanchoTitleUpdate, nil)
+	return writeNilPacket(c, w, BanchoTitleUpdate)
 }
 
 func b535_WriteMatch(c *Client, w io.Writer, match Match) error {

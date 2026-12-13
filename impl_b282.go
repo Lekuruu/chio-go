@@ -263,7 +263,7 @@ func b282_WriteLoginReply(c *Client, w io.Writer, reply int32) error {
 }
 
 func b282_WritePing(c *Client, w io.Writer, _ any) error {
-	return c.packetWriter(c, w, BanchoPing, nil)
+	return writeNilPacket(c, w, BanchoPing)
 }
 
 func b282_WriteMessage(c *Client, w io.Writer, message Message) error {
@@ -351,7 +351,7 @@ func b282_WriteReplayFrame(w io.Writer, frame ReplayFrame) error {
 }
 
 func b282_WriteVersionUpdate(c *Client, w io.Writer, _ any) error {
-	return c.packetWriter(c, w, BanchoVersionUpdate, nil)
+	return writeNilPacket(c, w, BanchoVersionUpdate)
 }
 
 // b282 has no dedicated presence packet, so presence falls back to stats

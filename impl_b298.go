@@ -149,7 +149,7 @@ func b298_WriteMatchJoinSuccess(c *Client, w io.Writer, match Match) error {
 }
 
 func b298_WriteMatchJoinFail(c *Client, w io.Writer, _ any) error {
-	return c.packetWriter(c, w, BanchoMatchJoinFail, nil)
+	return writeNilPacket(c, w, BanchoMatchJoinFail)
 }
 
 func b298_WriteMatchDisband(c *Client, w io.Writer, matchId int32) error {

@@ -12,5 +12,5 @@ func init() {
 }
 
 func b634_WriteMonitor(c *Client, w io.Writer, _ any) error {
-	return c.packetWriter(c, w, BanchoMonitor, nil)
+	return writeNilPacket(c, w, BanchoMonitor)
 }

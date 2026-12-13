@@ -12,5 +12,5 @@ func init() {
 }
 
 func b342_WriteMatchSkip(c *Client, w io.Writer, _ any) error {
-	return c.packetWriter(c, w, BanchoMatchSkip, nil)
+	return writeNilPacket(c, w, BanchoMatchSkip)
 }

@@ -13,7 +13,7 @@ func init() {
 }
 
 func b291_WriteGetAttention(c *Client, w io.Writer, _ any) error {
-	return c.packetWriter(c, w, BanchoGetAttention, nil)
+	return writeNilPacket(c, w, BanchoGetAttention)
 }
 
 func b291_WriteAnnouncement(c *Client, w io.Writer, message string) error {

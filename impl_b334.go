@@ -375,11 +375,11 @@ func b334_WriteMatchStart(c *Client, w io.Writer, match Match) error {
 }
 
 func b334_WriteMatchTransferHost(c *Client, w io.Writer, _ any) error {
-	return c.packetWriter(c, w, BanchoMatchTransferHost, nil)
+	return writeNilPacket(c, w, BanchoMatchTransferHost)
 }
 
 func b334_WriteMatchAllPlayersLoaded(c *Client, w io.Writer, _ any) error {
-	return c.packetWriter(c, w, BanchoMatchAllPlayersLoaded, nil)
+	return writeNilPacket(c, w, BanchoMatchAllPlayersLoaded)
 }
 
 func b334_WriteMatchPlayerFailed(c *Client, w io.Writer, slotId uint32) error {
@@ -392,7 +392,7 @@ func b334_WriteMatchPlayerFailed(c *Client, w io.Writer, slotId uint32) error {
 }
 
 func b334_WriteMatchComplete(c *Client, w io.Writer, _ any) error {
-	return c.packetWriter(c, w, BanchoMatchComplete, nil)
+	return writeNilPacket(c, w, BanchoMatchComplete)
 }
 
 func b334_ReadFrameBundle(c *Client, r io.Reader) (any, error) {

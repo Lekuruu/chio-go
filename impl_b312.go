@@ -146,7 +146,7 @@ func b312_WriteMatchJoinSuccess(c *Client, w io.Writer, match Match) error {
 }
 
 func b312_WriteMatchStart(c *Client, w io.Writer, _ any) error {
-	return c.packetWriter(c, w, BanchoMatchStart, nil)
+	return writeNilPacket(c, w, BanchoMatchStart)
 }
 
 func b312_WriteMatchScoreUpdate(c *Client, w io.Writer, frame ScoreFrame) error {

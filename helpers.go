@@ -77,6 +77,10 @@ func capTotalScore(info UserInfo, maxScore uint64) UserInfo {
 
 /* Shared write helpers, reused across versions */
 
+func writeNilPacket(c *Client, w io.Writer, packetId PacketId) error {
+	return c.packetWriter(c, w, packetId, nil)
+}
+
 func writeInt32Packet(c *Client, w io.Writer, packetId PacketId, value int32) error {
 	var buf bytes.Buffer
 	internal.WriteInt32(&buf, value)
