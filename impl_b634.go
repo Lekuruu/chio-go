@@ -6,7 +6,7 @@ import "io"
 
 func init() {
 	c := GetClient(613).clone(634)
-	c.readers[OsuReceiveUpdates] = b282_ReadBanchoInt
+	c.readers[OsuReceiveUpdates] = readBanchoInt
 	c.writers[BanchoMonitor] = b634_WriteMonitor
 	RegisterClient(634, c)
 }

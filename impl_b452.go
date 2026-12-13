@@ -11,8 +11,8 @@ import (
 
 func init() {
 	c := GetClient(425).clone(452)
-	c.readers[OsuFriendsAdd] = b282_ReadBanchoInt
-	c.readers[OsuFriendsRemove] = b282_ReadBanchoInt
+	c.readers[OsuFriendsAdd] = readBanchoInt
+	c.readers[OsuFriendsRemove] = readBanchoInt
 	c.writers[BanchoUserPresence] = writerFor(b452_WriteUserPresence)
 	c.writers[BanchoFriendsList] = writerFor(b452_WriteFriendsList)
 	RegisterClient(452, c)

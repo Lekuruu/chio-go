@@ -24,14 +24,14 @@ func init() {
 		readers: map[PacketId]readerFunc{
 			OsuSendUserStatus:      b282_ReadStatus,
 			OsuSendIrcMessage:      b282_ReadMessage,
-			OsuExit:                b282_ReadNothing,
-			OsuRequestStatusUpdate: b282_ReadNothing,
-			OsuPong:                b282_ReadNothing,
-			OsuStartSpectating:     b282_ReadBanchoInt,
-			OsuStopSpectating:      b282_ReadNothing,
 			OsuSpectateFrames:      b282_ReadFrameBundle,
-			OsuErrorReport:         b282_ReadBanchoString,
-			OsuCantSpectate:        b282_ReadNothing,
+			OsuExit:                readNothing,
+			OsuRequestStatusUpdate: readNothing,
+			OsuPong:                readNothing,
+			OsuStartSpectating:     readBanchoInt,
+			OsuStopSpectating:      readNothing,
+			OsuErrorReport:         readBanchoString,
+			OsuCantSpectate:        readNothing,
 		},
 		writers: map[PacketId]writerFunc[any]{
 			BanchoLoginReply:              writerFor(b282_WriteLoginReply),
@@ -149,18 +149,6 @@ func b282_ConvertOutputPacketId(packetId PacketId) uint16 {
 }
 
 /* Readers */
-
-func b282_ReadNothing(_ *Client, _ io.Reader) (any, error) {
-	return nil, nil
-}
-
-func b282_ReadBanchoInt(_ *Client, r io.Reader) (any, error) {
-	return internal.ReadInt32(r)
-}
-
-func b282_ReadBanchoString(_ *Client, r io.Reader) (any, error) {
-	return internal.ReadString(r)
-}
 
 func b282_ReadStatus(_ *Client, r io.Reader) (any, error) {
 	action, err := internal.ReadUint8(r)

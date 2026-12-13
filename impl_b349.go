@@ -6,7 +6,7 @@ import "io"
 
 func init() {
 	c := GetClient(342).clone(349)
-	c.readers[OsuChannelJoin] = b282_ReadBanchoString
+	c.readers[OsuChannelJoin] = readBanchoString
 	c.writers[BanchoChannelJoinSuccess] = writerFor(b349_WriteChannelJoinSuccess)
 	c.writers[BanchoChannelRevoked] = writerFor(b349_WriteChannelRevoked)
 	c.writers[BanchoChannelAvailable] = writerFor(b349_WriteChannelAvailable)

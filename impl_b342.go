@@ -6,7 +6,7 @@ import "io"
 
 func init() {
 	c := GetClient(340).clone(342)
-	c.readers[OsuMatchSkipRequest] = b282_ReadNothing
+	c.readers[OsuMatchSkipRequest] = readNothing
 	c.writers[BanchoMatchSkip] = b342_WriteMatchSkip
 	RegisterClient(342, c)
 }

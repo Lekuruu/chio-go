@@ -4,6 +4,6 @@ package chio
 
 func init() {
 	c := GetClient(591).clone(613)
-	c.readers[OsuChannelLeave] = b282_ReadBanchoString
+	c.readers[OsuChannelLeave] = readBanchoString
 	RegisterClient(613, c)
 }

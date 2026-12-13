@@ -27,10 +27,10 @@ func init() {
 	c.readers[OsuSpectateFrames] = b334_ReadFrameBundle
 	c.readers[OsuMatchScoreUpdate] = b334_ReadMatchScoreUpdate
 	c.readers[OsuMatchChangeMods] = b334_ReadMatchChangeMods
-	c.readers[OsuMatchLoadComplete] = b282_ReadNothing
-	c.readers[OsuMatchNoBeatmap] = b282_ReadNothing
-	c.readers[OsuMatchNotReady] = b282_ReadNothing
-	c.readers[OsuMatchFailed] = b282_ReadNothing
+	c.readers[OsuMatchLoadComplete] = readNothing
+	c.readers[OsuMatchNoBeatmap] = readNothing
+	c.readers[OsuMatchNotReady] = readNothing
+	c.readers[OsuMatchFailed] = readNothing
 	c.writers[BanchoMatchUpdate] = writerFor(b334_WriteMatchUpdate)
 	c.writers[BanchoMatchNew] = writerFor(b334_WriteMatchNew)
 	c.writers[BanchoMatchJoinSuccess] = writerFor(b334_WriteMatchJoinSuccess)

@@ -11,14 +11,14 @@ import (
 
 func init() {
 	c := GetClient(296).clone(298)
-	c.readers[OsuLobbyJoin] = b282_ReadNothing
-	c.readers[OsuLobbyPart] = b282_ReadNothing
+	c.readers[OsuLobbyJoin] = readNothing
+	c.readers[OsuLobbyPart] = readNothing
 	c.readers[OsuMatchCreate] = b298_ReadMatch
 	c.readers[OsuMatchJoin] = b298_ReadMatchJoin
-	c.readers[OsuMatchPart] = b282_ReadNothing
-	c.readers[OsuMatchChangeSlot] = b282_ReadBanchoInt
-	c.readers[OsuMatchReady] = b282_ReadNothing
-	c.readers[OsuMatchLock] = b282_ReadBanchoInt
+	c.readers[OsuMatchPart] = readNothing
+	c.readers[OsuMatchChangeSlot] = readBanchoInt
+	c.readers[OsuMatchReady] = readNothing
+	c.readers[OsuMatchLock] = readBanchoInt
 	c.readers[OsuMatchChangeSettings] = b298_ReadMatch
 	c.writers[BanchoMatchUpdate] = writerFor(b298_WriteMatchUpdate)
 	c.writers[BanchoMatchNew] = writerFor(b298_WriteMatchNew)

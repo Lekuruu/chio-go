@@ -8,7 +8,7 @@ func init() {
 	c.inputIdNormalizer = b340_ConvertInputPacketId
 	c.outputIdNormalizer = b340_ConvertOutputPacketId
 	delete(c.readers, OsuMatchChangeBeatmap)
-	c.readers[OsuMatchHasBeatmap] = b282_ReadNothing
+	c.readers[OsuMatchHasBeatmap] = readNothing
 	RegisterClient(340, c)
 }
 

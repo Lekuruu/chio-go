@@ -14,9 +14,9 @@ func init() {
 	c := GetClient(298).clone(312)
 	c.readers[OsuMatchCreate] = b312_ReadMatch
 	c.readers[OsuMatchChangeSettings] = b312_ReadMatch
-	c.readers[OsuMatchStart] = b282_ReadNothing
+	c.readers[OsuMatchStart] = readNothing
+	c.readers[OsuMatchComplete] = readNothing
 	c.readers[OsuMatchScoreUpdate] = b312_ReadMatchScoreUpdate
-	c.readers[OsuMatchComplete] = b282_ReadNothing
 	c.writers[BanchoMatchUpdate] = writerFor(b312_WriteMatchUpdate)
 	c.writers[BanchoMatchNew] = writerFor(b312_WriteMatchNew)
 	c.writers[BanchoMatchJoinSuccess] = writerFor(b312_WriteMatchJoinSuccess)

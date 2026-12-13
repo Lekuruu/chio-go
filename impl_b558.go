@@ -14,7 +14,7 @@ func init() {
 	c.ProtocolVersion = 4
 	c.readers[OsuMatchCreate] = b558_ReadMatch
 	c.readers[OsuMatchChangeSettings] = b558_ReadMatch
-	c.readers[OsuMatchChangeTeam] = b282_ReadNothing
+	c.readers[OsuMatchChangeTeam] = readNothing
 	c.writers[BanchoMatchUpdate] = writerFor(b558_WriteMatchUpdate)
 	c.writers[BanchoMatchNew] = writerFor(b558_WriteMatchNew)
 	c.writers[BanchoMatchJoinSuccess] = writerFor(b558_WriteMatchJoinSuccess)

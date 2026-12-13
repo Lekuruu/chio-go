@@ -75,7 +75,7 @@ func capTotalScore(info UserInfo, maxScore uint64) UserInfo {
 	}
 }
 
-/* Shared write helpers, reused across versions */
+/* Shared write helpers */
 
 func writeNilPacket(c *Client, w io.Writer, packetId PacketId) error {
 	return c.packetWriter(c, w, packetId, nil)
@@ -91,4 +91,18 @@ func writeStringPacket(c *Client, w io.Writer, packetId PacketId, value string) 
 	var buf bytes.Buffer
 	internal.WriteString(&buf, value)
 	return c.packetWriter(c, w, packetId, buf.Bytes())
+}
+
+/* Shared read helpers */
+
+func readNothing(_ *Client, _ io.Reader) (any, error) {
+	return nil, nil
+}
+
+func readBanchoInt(_ *Client, r io.Reader) (any, error) {
+	return internal.ReadInt32(r)
+}
+
+func readBanchoString(_ *Client, r io.Reader) (any, error) {
+	return internal.ReadString(r)
 }
