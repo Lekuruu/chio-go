@@ -29,6 +29,9 @@ type Client struct {
 	// ProtocolVersion is the bancho protocol revision for this implementation
 	ProtocolVersion int
 
+	// RequiresStatusUpdates reports whether the client requires server-pushed status updates.
+	RequiresStatusUpdates bool
+
 	packetReader func(client *Client, r io.Reader) (*BanchoPacket, error)
 	packetWriter func(client *Client, w io.Writer, packetId PacketId, data []byte) error
 

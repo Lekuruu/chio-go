@@ -15,12 +15,13 @@ import (
 
 func b282_Init() {
 	RegisterClient(282, &Client{
-		Version:            282,
-		SlotSize:           8,
-		packetReader:       b282_ReadPacket,
-		packetWriter:       b282_WritePacket,
-		inputIdNormalizer:  b282_ConvertInputPacketId,
-		outputIdNormalizer: b282_ConvertOutputPacketId,
+		Version:               282,
+		SlotSize:              8,
+		RequiresStatusUpdates: true,
+		packetReader:          b282_ReadPacket,
+		packetWriter:          b282_WritePacket,
+		inputIdNormalizer:     b282_ConvertInputPacketId,
+		outputIdNormalizer:    b282_ConvertOutputPacketId,
 		readers: map[PacketId]readerFunc{
 			OsuSendUserStatus:      b282_ReadStatus,
 			OsuSendIrcMessage:      b282_ReadMessage,
