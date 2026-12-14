@@ -75,6 +75,17 @@ func capTotalScore(info UserInfo, maxScore uint64) UserInfo {
 	}
 }
 
+func convertUserId(info UserInfo) int32 {
+	id := info.Id()
+	if id < 0 {
+		id = -id
+	}
+	if info.IsIrc() {
+		return -id
+	}
+	return id
+}
+
 /* Shared write helpers */
 
 func writeNilPacket(c *Client, w io.Writer, packetId PacketId) error {
