@@ -71,4 +71,5 @@ func init() {
 	b1796_Init()
 	b1797_Init()
 	b1800_Init()
+	b1817_Init()
 }
