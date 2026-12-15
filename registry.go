@@ -73,4 +73,5 @@ func init() {
 	b1800_Init()
 	b1817_Init()
 	b1820_Init()
+	b20120518_Init()
 }
