@@ -22,6 +22,7 @@ func b282_Init() {
 		packetWriter:          b282_WritePacket,
 		inputIdNormalizer:     b282_ConvertInputPacketId,
 		outputIdNormalizer:    b282_ConvertOutputPacketId,
+		formatChatLink:        b282_FormatChatLink,
 		readers: map[PacketId]readerFunc{
 			OsuSendUserStatus:      b282_ReadStatus,
 			OsuSendIrcMessage:      b282_ReadMessage,
@@ -51,6 +52,12 @@ func b282_Init() {
 			BanchoUserPresenceBundle:      writerFor(b282_WriteUserPresenceBundle),
 		},
 	})
+}
+
+func b282_FormatChatLink(text, url string) string {
+	// TODO: b282 most likely doesn't support chat links
+	//		 figure out which was the first version to have them
+	return fmt.Sprintf("(%s)[%s]", text, url)
 }
 
 /* Header Reader / Writer */

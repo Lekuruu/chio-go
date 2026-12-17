@@ -37,6 +37,7 @@ type Client struct {
 
 	inputIdNormalizer  func(packetId uint16) PacketId
 	outputIdNormalizer func(packetId PacketId) uint16
+	formatChatLink     func(text, url string) string
 
 	readers map[PacketId]readerFunc
 	writers map[PacketId]writerFunc[any]
@@ -72,6 +73,11 @@ func (c *Client) writePacket(writer io.Writer, id PacketId, input any) error {
 // ReadPacket reads a single client packet from an [io.Reader].
 func (c *Client) ReadPacket(reader io.Reader) (*BanchoPacket, error) {
 	return c.packetReader(c, reader)
+}
+
+// FormatChatLink formats a chat link for this client version.
+func (c *Client) FormatChatLink(text, url string) string {
+	return c.formatChatLink(text, url)
 }
 
 // WriteLoginReply writes the id of the user that is logging in.
