@@ -83,4 +83,5 @@ func init() {
 	b20121028_Init()
 	b20121203_Init()
 	b20121207_Init()
+	b20121211_Init()
 }
