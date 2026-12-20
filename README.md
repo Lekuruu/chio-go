@@ -1,10 +1,14 @@
 # Chio
 
+[![Go Version](https://img.shields.io/github/go-mod/go-version/Lekuruu/chio-go)](https://go.dev/)
+[![Go Reference](https://pkg.go.dev/badge/github.com/Lekuruu/chio-go.svg)](https://pkg.go.dev/github.com/Lekuruu/chio-go)
+[![GitHub License](https://img.shields.io/github/license/Lekuruu/chio-go)](https://github.com/Lekuruu/osz2-go/blob/main/LICENSE)
+
 Chio (Bancho Input/Output) is a bancho packet serialization library written in go, that aims to support as many clients as possible.
 
 > [!WARNING]
 > This project is a work in progress and is not ready for production usage yet.
-> For a full implementation, please view [chio.py](https://github.com/Lekuruu/chio.py)!
+> For a full tested implementation, please view [chio.py](https://github.com/Lekuruu/chio.py)!
 
 ## Example Usage
 
