@@ -96,4 +96,5 @@ func init() {
 	b20130509_Init()
 	b20130604_Init()
 	b20130801_Init()
+	b20140528_Init()
 }
