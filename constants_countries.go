@@ -1,6 +1,6 @@
 package chio
 
-var CountryNames []string = []string{
+var countryNames []string = []string{
 	"Unknown",
 	"Oceania",
 	"Europe",
@@ -256,7 +256,7 @@ var CountryNames []string = []string{
 	"Saint Martin (French part)",
 }
 
-var CountryCodes []string = []string{
+var countryCodes []string = []string{
 	"XX",
 	"OC",
 	"EU",
@@ -512,8 +512,9 @@ var CountryCodes []string = []string{
 	"MF",
 }
 
+// CountryIndexFromCode returns the county index for a 2-letter country code.
 func CountryIndexFromCode(code string) uint8 {
-	for i, c := range CountryCodes {
+	for i, c := range countryCodes {
 		if c == code {
 			return uint8(i)
 		}
@@ -521,8 +522,9 @@ func CountryIndexFromCode(code string) uint8 {
 	return 0
 }
 
+// CountryIndexFromName returns the country index for a full country name.
 func CountryIndexFromName(name string) uint8 {
-	for i, c := range CountryNames {
+	for i, c := range countryNames {
 		if c == name {
 			return uint8(i)
 		}

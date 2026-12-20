@@ -23,8 +23,8 @@ func writerFor[T any](encode writerFunc[T]) writerFunc[any] {
 
 func presenceLocation(presence UserPresence) string {
 	country := "Unknown"
-	if index := int(presence.CountryIndex()); index < len(CountryNames) {
-		country = CountryNames[index]
+	if index := int(presence.CountryIndex()); index < len(countryNames) {
+		country = countryNames[index]
 	}
 	if city := presence.City(); city != "" {
 		return country + " / " + city
