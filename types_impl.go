@@ -118,11 +118,11 @@ func (s *beatmapInfo) ManiaRank() int8     { return s.maniaRank }
 func (s *beatmapInfo) Checksum() string    { return s.checksum }
 
 type beatmapInfoReply struct {
-	beatmaps []beatmapInfo
+	beatmaps []BeatmapInfo
 }
 
 func (s *beatmapInfoReply) BeatmapCount() int             { return len(s.beatmaps) }
-func (s *beatmapInfoReply) Beatmap(index int) BeatmapInfo { return &s.beatmaps[index] }
+func (s *beatmapInfoReply) Beatmap(index int) BeatmapInfo { return s.beatmaps[index] }
 
 type beatmapInfoRequest struct {
 	filenames []string

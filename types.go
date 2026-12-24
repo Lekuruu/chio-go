@@ -51,24 +51,6 @@ type Channel interface {
 	UserCount() int
 }
 
-type BeatmapInfo interface {
-	Index() int16
-	BeatmapId() int32
-	BeatmapSetId() int32
-	ThreadId() int32
-	RankedStatus() int8
-	OsuRank() int8
-	TaikoRank() int8
-	FruitsRank() int8
-	ManiaRank() int8
-	Checksum() string
-}
-
-type BeatmapInfoReply interface {
-	BeatmapCount() int
-	Beatmap(index int) BeatmapInfo
-}
-
 type ReplayFrame interface {
 	ButtonState() uint8
 	MouseX() float32
@@ -143,9 +125,57 @@ type MatchJoin interface {
 	Password() string
 }
 
+type BeatmapInfo interface {
+	Index() int16
+	BeatmapId() int32
+	BeatmapSetId() int32
+	ThreadId() int32
+	RankedStatus() int8
+	OsuRank() int8
+	TaikoRank() int8
+	FruitsRank() int8
+	ManiaRank() int8
+	Checksum() string
+}
+
 type BeatmapInfoRequest interface {
 	FilenameCount() int
 	Filename(index int) string
 	IdCount() int
 	Id(index int) int32
+}
+
+type BeatmapInfoReply interface {
+	BeatmapCount() int
+	Beatmap(index int) BeatmapInfo
+}
+
+func NewBeatmapInfo(
+	index int16,
+	beatmapId int32,
+	beatmapSetId int32,
+	threadId int32,
+	rankedStatus int8,
+	osuRank int8,
+	taikoRank int8,
+	fruitsRank int8,
+	maniaRank int8,
+	checksum string,
+) *beatmapInfo {
+	return &beatmapInfo{
+		index,
+		beatmapId,
+		beatmapSetId,
+		threadId,
+		rankedStatus,
+		osuRank,
+		taikoRank,
+		fruitsRank,
+		maniaRank,
+		checksum,
+	}
+}
+
+func NewBeatmapInfoReply(beatmaps ...BeatmapInfo) *beatmapInfoReply {
+	return &beatmapInfoReply{beatmaps: beatmaps}
 }
