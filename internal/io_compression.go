@@ -5,9 +5,20 @@ import (
 	"compress/gzip"
 	"fmt"
 	"io"
+	"sync"
 )
 
-// TODO: Reuse gzip readers & writers
+var gzipWriterPool = sync.Pool{
+	New: func() any {
+		return gzip.NewWriter(io.Discard)
+	},
+}
+
+var gzipReaderPool = sync.Pool{
+	New: func() any {
+		return new(gzip.Reader)
+	},
+}
 
 func CompressData(data []byte) ([]byte, error) {
 	if len(data) == 0 {
@@ -15,12 +26,20 @@ func CompressData(data []byte) ([]byte, error) {
 	}
 	var dst bytes.Buffer
 
-	zw := gzip.NewWriter(&dst)
+	zw := gzipWriterPool.Get().(*gzip.Writer)
+	zw.Reset(&dst)
+	defer func() {
+		zw.Reset(io.Discard)
+		gzipWriterPool.Put(zw)
+	}()
+
 	written, err := zw.Write(data)
 	if err == nil && written != len(data) {
 		err = io.ErrShortWrite
 	}
-	zw.Close()
+	if closeErr := zw.Close(); err == nil {
+		err = closeErr
+	}
 
 	if err != nil {
 		return nil, err
@@ -36,8 +55,14 @@ func DecompressData(data []byte, maxSize int64) ([]byte, error) {
 		return []byte{}, nil
 	}
 
-	zr, err := gzip.NewReader(bytes.NewReader(data))
-	if err != nil {
+	br := bytes.NewReader(data)
+	zr := gzipReaderPool.Get().(*gzip.Reader)
+	defer func() {
+		br.Reset(nil)
+		gzipReaderPool.Put(zr)
+	}()
+
+	if err := zr.Reset(br); err != nil {
 		return nil, err
 	}
 
