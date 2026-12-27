@@ -17,7 +17,6 @@ func b20120818_Init() {
 	c.readers[OsuMatchChangeSettings] = b20120818_ReadMatch
 	c.readers[OsuMatchChangePassword] = b20120818_ReadMatch
 	c.writers[BanchoHandleOsuUpdate] = writerFor(b20120818_WriteUserStats)
-	c.writers[BanchoHandleOsuQuit] = writerFor(b20120818_WriteUserQuit)
 	c.writers[BanchoMatchUpdate] = writerFor(b20120818_WriteMatchUpdate)
 	c.writers[BanchoMatchNew] = writerFor(b20120818_WriteMatchNew)
 	c.writers[BanchoMatchJoinSuccess] = writerFor(b20120818_WriteMatchJoinSuccess)
@@ -170,18 +169,6 @@ func b20120818_WriteUserStats(c *Client, w io.Writer, info UserInfo) error {
 		return err
 	}
 	return c.packetWriter(c, w, BanchoHandleOsuUpdate, buf.Bytes())
-}
-
-func b20120818_WriteUserQuit(c *Client, w io.Writer, quit userQuit) error {
-	if quit.info.IsIrc() || quit.state == QuitStateOsuRemaining {
-		return nil
-	}
-
-	var buf bytes.Buffer
-	if err := b20120818_WriteStats(c, &buf, quit.info); err != nil {
-		return err
-	}
-	return c.packetWriter(c, w, BanchoHandleOsuQuit, buf.Bytes())
 }
 
 func b20120818_WriteStats(c *Client, w io.Writer, info UserInfo) error {

@@ -108,15 +108,17 @@ func b1788_WriteUserPresence(c *Client, w io.Writer, info UserInfo) error {
 }
 
 func b1788_WriteUserQuit(c *Client, w io.Writer, quit userQuit) error {
-	if quit.info.IsIrc() || quit.state == QuitStateOsuRemaining {
+	if quit.info.IsIrc() {
+		if quit.state == QuitStateIrcRemaining {
+			return nil
+		}
+		return writeStringPacket(c, w, BanchoHandleIrcQuit, quit.info.Name())
+	}
+	if quit.state == QuitStateOsuRemaining {
 		return nil
 	}
 
-	var buf bytes.Buffer
-	if err := b1788_WriteStats(&buf, quit.info); err != nil {
-		return err
-	}
-	return c.packetWriter(c, w, BanchoHandleOsuQuit, buf.Bytes())
+	return writeInt32Packet(c, w, BanchoHandleOsuQuit, quit.info.Id())
 }
 
 func b1788_WriteFriendsList(c *Client, w io.Writer, userIds []int32) error {
