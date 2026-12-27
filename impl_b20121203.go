@@ -22,7 +22,7 @@ func b20121203_WriteUserPresence(c *Client, w io.Writer, info UserInfo) error {
 	internal.WriteString(&buf, info.Name())
 	internal.WriteUint8(&buf, uint8(info.Timezone()+24))
 	internal.WriteUint8(&buf, info.CountryIndex())
-	internal.WriteUint8(&buf, info.Permissions()|(info.Mode()<<5))
+	internal.WriteUint8(&buf, (info.Permissions()&0x1f)|((info.Mode()&0x07)<<5))
 	internal.WriteFloat32(&buf, info.Longitude())
 	internal.WriteFloat32(&buf, info.Latitude())
 	internal.WriteInt32(&buf, info.Rank())
