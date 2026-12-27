@@ -35,9 +35,10 @@ type Client struct {
 	packetReader func(client *Client, r io.Reader) (*BanchoPacket, error)
 	packetWriter func(client *Client, w io.Writer, packetId PacketId, data []byte) error
 
-	inputIdNormalizer  func(packetId uint16) PacketId
-	outputIdNormalizer func(packetId PacketId) uint16
-	formatChatLink     func(text, url string) string
+	inputIdNormalizer   func(packetId uint16) PacketId
+	outputIdNormalizer  func(packetId PacketId) uint16
+	formatChatLink      func(text, url string) string
+	convertRankedStatus func(status int8) int8
 
 	readers map[PacketId]readerFunc
 	writers map[PacketId]writerFunc[any]

@@ -100,8 +100,10 @@ func init() {
 	b20140716_Init()
 	b20140731_Init()
 	b20141104_Init()
+	b20150826_Init()
 	b20151106_Init()
 	b20151107_Init()
 	b20160404_Init()
+	b20161101_Init()
 	b20250306_Init()
 }

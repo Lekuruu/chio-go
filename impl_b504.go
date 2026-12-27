@@ -34,7 +34,7 @@ func b504_WriteBeatmapInfoReply(c *Client, w io.Writer, reply BeatmapInfoReply) 
 		internal.WriteInt32(&buf, info.BeatmapId())
 		internal.WriteInt32(&buf, info.BeatmapSetId())
 		internal.WriteInt32(&buf, info.ThreadId())
-		internal.WriteInt8(&buf, b388_ConvertRankedStatus(info.RankedStatus()))
+		internal.WriteInt8(&buf, c.convertRankedStatus(info.RankedStatus()))
 		internal.WriteInt8(&buf, info.OsuRank())
 		if c.ProtocolVersion >= 2 {
 			internal.WriteInt8(&buf, info.FruitsRank())

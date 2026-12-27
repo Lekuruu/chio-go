@@ -26,7 +26,7 @@ func b20121028_WriteBeatmapInfoReply(c *Client, w io.Writer, reply BeatmapInfoRe
 		internal.WriteInt32(&buf, info.BeatmapId())
 		internal.WriteInt32(&buf, info.BeatmapSetId())
 		internal.WriteInt32(&buf, info.ThreadId())
-		internal.WriteInt8(&buf, info.RankedStatus())
+		internal.WriteInt8(&buf, c.convertRankedStatus(info.RankedStatus()))
 		internal.WriteInt8(&buf, info.OsuRank())
 		internal.WriteInt8(&buf, info.FruitsRank())
 		internal.WriteInt8(&buf, info.TaikoRank())

@@ -13,7 +13,7 @@ import (
 // https://www.reddit.com/r/osugame/comments/1j3y7fh/
 
 func b20250306_Init() {
-	c := GetClient(20160404).clone(20250306)
+	c := GetClient(20161101).clone(20250306)
 	c.writers[BanchoHandleOsuUpdate] = writerFor(b20250306_WriteUserStats)
 	RegisterClient(20250306, c)
 }

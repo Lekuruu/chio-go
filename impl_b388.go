@@ -11,6 +11,7 @@ import (
 
 func b388_Init() {
 	c := GetClient(374).clone(388)
+	c.convertRankedStatus = b388_ConvertRankedStatus
 	c.writers[BanchoBeatmapInfoReply] = writerFor(b388_WriteBeatmapInfoReply)
 	RegisterClient(388, c)
 }
@@ -36,7 +37,7 @@ func b388_WriteBeatmapInfoReply(c *Client, w io.Writer, reply BeatmapInfoReply) 
 		internal.WriteInt32(&buf, info.BeatmapId())
 		internal.WriteInt32(&buf, info.BeatmapSetId())
 		internal.WriteInt32(&buf, info.ThreadId())
-		internal.WriteInt8(&buf, b388_ConvertRankedStatus(info.RankedStatus()))
+		internal.WriteInt8(&buf, c.convertRankedStatus(info.RankedStatus()))
 		internal.WriteInt8(&buf, info.OsuRank())
 		internal.WriteString(&buf, info.Checksum())
 	}

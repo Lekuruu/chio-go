@@ -10,7 +10,7 @@ import (
 // b20151106 adds scorev2-specific fields to the scoreframe packet.
 
 func b20151106_Init() {
-	c := GetClient(20141104).clone(20151106)
+	c := GetClient(20150826).clone(20151106)
 	c.SlotSize = 16
 	c.ProtocolVersion = 19
 	c.readers[OsuMatchScoreUpdate] = b20151106_ReadMatchScoreUpdate
