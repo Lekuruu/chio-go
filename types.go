@@ -44,6 +44,15 @@ type Message interface {
 	SenderId() int32
 }
 
+func NewMessage(sender, content, target string, senderId int32) *message {
+	return &message{
+		sender:   sender,
+		target:   target,
+		content:  content,
+		senderId: senderId,
+	}
+}
+
 type Channel interface {
 	Name() string
 	Topic() string
